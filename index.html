@@ -87,13 +87,16 @@ a{color:inherit;text-decoration:none}
 .nav.on-dark.solid{background:rgba(36,16,18,.62)}
 .mono{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:.04em}
 .mono i{font-style:normal;font-weight:400;color:var(--gold)}
-.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul{display:flex;gap:clamp(12px,calc(4.2vw - 26px),34px);list-style:none}
 .nav ul a{font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;position:relative}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .btn-pill{display:inline-flex;align-items:center;gap:12px;padding:13px 24px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;transition:background .4s,color .4s,border-color .4s}
 .btn-pill:hover{background:var(--plum);color:var(--cream);border-color:var(--plum)}
 .on-dark .btn-pill:hover,.dark .btn-pill:hover,.taupe-d .btn-pill:hover{background:var(--cream);color:var(--plum);border-color:var(--cream)}
+.nav ul a,.nav .btn-pill{white-space:nowrap}
+@media (max-width:1240px){.nav ul a{letter-spacing:.2em}}
+@media (max-width:1010px){.nav ul a{letter-spacing:.13em}.nav .btn-pill{padding:12px 18px;letter-spacing:.18em}}
 @media (max-width:900px){.nav ul{display:none}}
 
 /* ---------- reveal helpers ---------- */
@@ -404,6 +407,30 @@ section{position:relative;padding:clamp(90px,14vh,170px) var(--pad)}
 footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:110px;padding-top:28px;border-top:1px solid rgba(216,202,182,.14);font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.55}
 
 
+/* =========================================================
+   07 BRAND IDENTITY (full page: branding.html)
+   Every tile is 16:9, the same shape as the pages, so nothing is cropped.
+   ========================================================= */
+.bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,4.4vw,64px) clamp(18px,2.4vw,36px)}
+.bk-doc{min-width:0}
+.bk-cover,.bk-strip a{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--cream)}
+.bk-cover{border-radius:14px;box-shadow:0 44px 80px -48px rgba(36,16,18,.65),0 0 0 1px rgba(36,16,18,.06);transition:transform .8s var(--ease)}
+.bk-cover:hover{transform:translateY(-6px)}
+.bk-cover img,.bk-strip img{display:block;width:100%;height:100%;object-fit:cover}
+.bk-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px);margin-top:clamp(8px,1vw,14px)}
+.bk-strip a{border-radius:8px;box-shadow:0 26px 44px -32px rgba(36,16,18,.6),0 0 0 1px rgba(36,16,18,.06);transition:transform .6s var(--ease)}
+.bk-strip a:hover{transform:translateY(-4px)}
+.bk-cap{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:10px 16px;margin-top:22px}
+.bk-cap b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.3vw,36px);line-height:1.1}
+.bk-cap small{grid-column:1/-1;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);line-height:1.8}
+.bk-cap span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe-d);white-space:nowrap}
+.bk-foot{display:flex;justify-content:space-between;align-items:center;gap:30px 50px;flex-wrap:wrap;margin-top:clamp(50px,6vw,90px);padding-top:28px;border-top:1px solid rgba(36,16,18,.14)}
+.bk-foot ul{list-style:none;display:flex;gap:26px clamp(30px,5vw,84px);flex-wrap:wrap}
+.bk-foot li{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.bk-foot li b{display:block;margin-top:9px;font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--ink)}
+@media (max-width:760px){.bk{grid-template-columns:1fr}}
+@media (max-width:520px){.bk-cap small{letter-spacing:.15em}}
+
 /* ---------- Wadan case study ---------- */
 .wadan{background:var(--ash);color:var(--cream)}
 .wadan .lead{color:#CDBFAE}
@@ -450,6 +477,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     <li><a href="#social">Social</a></li>
     <li><a href="#film">Film</a></li>
     <li><a href="#screens">Screens</a></li>
+    <li><a href="#branding">Branding</a></li>
     <li><a href="#wadan">Wadan</a></li>
     <li><a href="#about">About</a></li>
   </ul>
@@ -502,7 +530,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 <section class="dark" id="work" data-theme="dark">
   <div class="chapter-head">
     <div><span class="num rv">Selected work</span><h2 class="display"><span class="mask"><span>The index</span></span></h2></div>
-    <p class="lead rv d2">Six disciplines, one point of view. Hover a chapter to preview it, or scroll to walk through the work in order.</p>
+    <p class="lead rv d2">Seven disciplines, one point of view. Hover a chapter to preview it, or scroll to walk through the work in order.</p>
   </div>
   <ul class="index-list">
     <li><a href="#ads" data-peek="#F4EEE6" data-peek-ink="#391819" data-peek-t="Meta"><span class="n">01</span><span class="t">Meta Campaigns</span><span class="c">EN · FR · RU</span></a></li>
@@ -511,6 +539,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     <li><a href="#social" data-peek="#C2A06A" data-peek-ink="#241012" data-peek-t="Social"><span class="n">04</span><span class="t">Social Media</span><span class="c">Carousels · Daily feed</span></a></li>
     <li><a href="#film" data-peek="#241012" data-peek-ink="#D8CAB6" data-peek-t="Motion"><span class="n">05</span><span class="t">Film &amp; AI Motion</span><span class="c">Reels · AI video</span></a></li>
     <li><a href="#screens" data-peek="#887662" data-peek-ink="#F4EEE6" data-peek-t="Screens"><span class="n">06</span><span class="t">Office Screens</span><span class="c">Deals · Milestones</span></a></li>
+    <li><a href="#branding" data-peek="#D8CAB6" data-peek-ink="#241012" data-peek-t="Brand"><span class="n">07</span><span class="t">Brand Identity</span><span class="c">Brand book · Guidelines</span></a></li>
   </ul>
 </section>
 <div class="peek" id="peek"><h5></h5></div>
@@ -786,6 +815,40 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     <figure class="screen-card rv d1"><div class="shot"><img src="screen-lance-anniversary.jpg" alt="1st anniversary · Lance Lin" loading="lazy" width="1920" height="1080" data-zoom></div><figcaption><b>1st anniversary · Lance Lin</b><span>Work anniversary</span></figcaption></figure>
     <figure class="screen-card rv "><div class="shot"><img src="screen-judy-anniversary.jpg" alt="Work anniversary · Judy" loading="lazy" width="1920" height="1080" data-zoom></div><figcaption><b>Work anniversary · Judy</b><span>Work anniversary</span></figcaption></figure>
     <figure class="screen-card rv d1"><div class="shot"><img src="screen-arsalan-birthday.jpg" alt="Happy birthday" loading="lazy" width="1920" height="1080" data-zoom></div><figcaption><b>Happy birthday</b><span>Birthday screen</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ 07 BRAND IDENTITY (full page: branding.html) ============
+     Two documents: Brand Book (brand-book-01..07.jpg) and Brand Guidelines (brand-guide-01..21.jpg).
+     Small versions end in -t.jpg. All pages are 16:9. -->
+<section id="branding" data-theme="light">
+  <div class="chapter-head">
+    <div><span class="num rv">Chapter 07</span><h2 class="display"><span class="mask"><span>Brand</span></span><span class="mask"><span class="serif-i">identity</span></span></h2></div>
+    <p class="lead rv d2">Huaxia's Brand Book and Brand Guidelines. The first sets the foundations: emblem, wordmark, colour and typography. The second shows every ready format in sequence, from social media and office screens to print and everyday branding.</p>
+  </div>
+  <div class="bk">
+    <div class="bk-doc rv">
+      <a class="bk-cover" href="branding.html#book" data-cursor><img src="brand-book-01.jpg" alt="Huaxia Brand Book cover" loading="lazy" width="2400" height="1350"></a>
+      <div class="bk-strip">
+        <a href="branding.html#book-2"><img src="brand-book-02-t.jpg" alt="Brand Book: the emblem" loading="lazy" width="720" height="405"></a>
+        <a href="branding.html#book-5"><img src="brand-book-05-t.jpg" alt="Brand Book: colour palette" loading="lazy" width="720" height="405"></a>
+        <a href="branding.html#book-6"><img src="brand-book-06-t.jpg" alt="Brand Book: typography" loading="lazy" width="720" height="405"></a>
+      </div>
+      <div class="bk-cap"><b>Brand Book</b><span>07 pages</span><small>Emblem · Wordmark · Colour · Typography</small></div>
+    </div>
+    <div class="bk-doc rv d1">
+      <a class="bk-cover" href="branding.html#guidelines" data-cursor><img src="brand-guide-01.jpg" alt="Huaxia Brand Guidelines cover" loading="lazy" width="2400" height="1350"></a>
+      <div class="bk-strip">
+        <a href="branding.html#guidelines-5"><img src="brand-guide-05-t.jpg" alt="Brand Guidelines: developer carousel" loading="lazy" width="720" height="405"></a>
+        <a href="branding.html#guidelines-9"><img src="brand-guide-09-t.jpg" alt="Brand Guidelines: deal closed screens" loading="lazy" width="720" height="405"></a>
+        <a href="branding.html#guidelines-16"><img src="brand-guide-16-t.jpg" alt="Brand Guidelines: company car" loading="lazy" width="720" height="405"></a>
+      </div>
+      <div class="bk-cap"><b>Brand Guidelines</b><span>21 pages</span><small>Social media · Screen · Print · Branding</small></div>
+    </div>
+  </div>
+  <div class="bk-foot rv">
+    <ul><li>Client<b>Huaxia Real Estate</b></li><li>Documents<b>Brand Book · Brand Guidelines</b></li><li>Pages<b>28</b></li></ul>
+    <a class="btn-pill" href="branding.html" data-cursor>View the brand system →</a>
   </div>
 </section>
 
