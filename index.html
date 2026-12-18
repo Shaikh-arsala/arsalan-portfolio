@@ -368,6 +368,13 @@ section{position:relative;padding:clamp(90px,14vh,170px) var(--pad)}
 .posts.p916 figcaption b{font-size:clamp(14px,1.1vw,18px)}
 @media (max-width:900px){.posts.p45{grid-template-columns:repeat(2,minmax(0,1fr))}.posts.p916{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:560px){.posts.p916{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 13 stories, every row full: desktop 6 + 7 · tablet 4 + 5 + 4 · phone 3 + 2 + 3 + 2 + 3.
+   These rows are written for exactly 13. If the number of stories changes, change the class and these rows. */
+.posts.p916.n13{display:flex;flex-wrap:wrap;align-items:flex-start;--g:clamp(10px,1.2vw,18px);gap:clamp(30px,3.4vw,52px) var(--g)}
+.posts.p916.n13>figure{flex:0 0 auto}
+@media (min-width:901px){.posts.p916.n13>figure{width:calc((100% - 6*var(--g))/7 - .02px)}.posts.p916.n13>figure:nth-child(-n+6){width:calc((100% - 5*var(--g))/6 - .02px)}}
+@media (min-width:561px) and (max-width:900px){.posts.p916.n13>figure{width:calc((100% - 3*var(--g))/4 - .02px)}.posts.p916.n13>figure:nth-child(n+5):nth-child(-n+9){width:calc((100% - 4*var(--g))/5 - .02px)}}
+@media (max-width:560px){.posts.p916.n13>figure{width:calc((100% - 2*var(--g))/3 - .02px)}.posts.p916.n13>figure:nth-child(5n+4),.posts.p916.n13>figure:nth-child(5n+5){width:calc((100% - var(--g))/2 - .02px)}.posts.p916.n13 figcaption{margin-top:10px;font-size:9px;letter-spacing:.14em;line-height:1.7}.posts.p916.n13 figcaption b{font-size:13px;margin-bottom:2px}}
 [data-zoom]{cursor:zoom-in}
 .zoomer{position:fixed;inset:0;z-index:200;background:rgba(20,8,10,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
 .zoomer.on{display:flex}
@@ -769,14 +776,20 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     <figure class="rv d1"><div class="shot"><img src="post-nassime-ardee.jpg" alt="The Views by ARDEE" loading="lazy" width="1080" height="1350" data-zoom></div><figcaption><b>The Views by ARDEE</b>Deal closed</figcaption></figure>
   </div>
   <div class="posts-head rv"><h3>Instagram <span class="serif-i">stories</span></h3><span>Story · 9 : 16</span></div>
-  <div class="posts p916">
+  <div class="posts p916 n13">
+    <figure class="rv "><div class="shot"><img src="story-myth-fact.jpg" alt="Myth and fact: what a great agent cares about" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Myth vs Fact</b>Education</figcaption></figure>
+    <figure class="rv d1"><div class="shot"><img src="story-jules-verne.jpg" alt="Thank you, Segrex Developments: Jules Verne Residences" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Jules Verne Residences</b>Thank you note</figcaption></figure>
+    <figure class="rv d2"><div class="shot"><img src="story-damac-heights.jpg" alt="Property of the day: DAMAC Heights" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>DAMAC Heights</b>Property of the day</figcaption></figure>
+    <figure class="rv "><div class="shot"><img src="story-zayed-museum.jpg" alt="Zayed Museum named world's most beautiful" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Zayed Museum</b>UAE news</figcaption></figure>
+    <figure class="rv d1"><div class="shot"><img src="story-dxb-airports.jpg" alt="The world is flying to Dubai: DXB ranks No. 2 worldwide" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Flying to Dubai</b>Data story</figcaption></figure>
+    <figure class="rv d2"><div class="shot"><img src="story-dubai-transactions.jpg" alt="Dubai property transactions near AED 625 billion in 10 months" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Dubai Transactions</b>Market news</figcaption></figure>
     <figure class="rv "><div class="shot"><img src="story-anniversary-8.jpg" alt="8 Years of Trust" loading="lazy" width="1080" height="1915" data-zoom></div><figcaption><b>8 Years of Trust</b>Anniversary</figcaption></figure>
     <figure class="rv d1"><div class="shot"><img src="story-mens-day.jpg" alt="Men's Day" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Men's Day</b>Occasion</figcaption></figure>
     <figure class="rv d2"><div class="shot"><img src="story-pink-october.jpg" alt="Pink October" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Pink October</b>Awareness</figcaption></figure>
     <figure class="rv "><div class="shot"><img src="story-halloween.jpg" alt="Halloween" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Halloween</b>Occasion</figcaption></figure>
     <figure class="rv d1"><div class="shot"><img src="story-motor-city.jpg" alt="Motor City Expansion" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Motor City Expansion</b>Market news</figcaption></figure>
     <figure class="rv d2"><div class="shot"><img src="story-abu-dhabi-investopia.jpg" alt="Investopia Bridge 2026" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>Investopia Bridge 2026</b>Market news</figcaption></figure>
-    <figure class="rv d1"><div class="shot"><img src="story-uae-ranks-first.jpg" alt="UAE ranks first" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>UAE ranks first</b>Data story</figcaption></figure>
+    <figure class="rv "><div class="shot"><img src="story-uae-ranks-first.jpg" alt="UAE ranks first" loading="lazy" width="1080" height="1920" data-zoom></div><figcaption><b>UAE ranks first</b>Data story</figcaption></figure>
   </div>
 </section>
 
