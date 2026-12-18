@@ -349,6 +349,12 @@ section{position:relative;padding:clamp(90px,14vh,170px) var(--pad)}
 .screen-card figcaption b{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.6vw,26px);line-height:1.15}
 .screen-card figcaption span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#EDE3D6;opacity:.75;white-space:nowrap}
 @media (max-width:760px){.screens{grid-template-columns:1fr}}
+/* animated screens: one full row of three silent loops that play while they are on screen */
+.screens-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin:clamp(70px,8vw,120px) 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(244,238,230,.3)}
+.screens-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,46px);line-height:1}
+.screens-head>span{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#EDE3D6;opacity:.8;white-space:nowrap}
+.screen-card video{display:block;width:100%;height:100%;object-fit:cover;background:#3a2c22}
+@media (min-width:761px){.screens.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.screens.s3 figcaption{display:block}.screens.s3 figcaption b{display:block;font-size:clamp(17px,1.45vw,23px)}.screens.s3 figcaption span{display:block;margin-top:8px}}
 
 /* ---------- social: deal posts + story ---------- */
 .posts-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin:clamp(70px,8vw,120px) 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(36,16,18,.14)}
@@ -379,6 +385,8 @@ section{position:relative;padding:clamp(90px,14vh,170px) var(--pad)}
 .zoomer{position:fixed;inset:0;z-index:200;background:rgba(20,8,10,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
 .zoomer.on{display:flex}
 .zoomer img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:6px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.zoomer video{display:none;width:min(100%,calc(92vh*16/9));height:auto;aspect-ratio:16/9;border-radius:6px;box-shadow:0 40px 120px rgba(0,0,0,.6);background:#241012}
+.zoomer.vid video{display:block}.zoomer.vid img{display:none}
 
 
 /* =========================================================
@@ -827,7 +835,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 <section class="taupe" id="screens" data-theme="dark">
   <div class="chapter-head">
     <div><span class="num rv">Chapter 06</span><h2 class="display"><span class="mask"><span>Office</span></span><span class="mask"><span class="serif-i">screens</span></span></h2></div>
-    <p class="lead rv d2">Designs for the office display screens: closed deals, work anniversaries, birthdays and company milestones, each built at 1920 × 1080.</p>
+    <p class="lead rv d2">Designs for the office display screens: closed deals, work anniversaries, birthdays and company milestones, each built at 1920 × 1080. Stills first, then the animated loops.</p>
   </div>
   <div class="screens">
     <figure class="screen-card rv "><div class="shot"><img src="screen-anniversary-8.jpg" alt="8 Years of Trust" loading="lazy" width="1920" height="1080" data-zoom></div><figcaption><b>8 Years of Trust</b><span>Company anniversary</span></figcaption></figure>
@@ -836,6 +844,14 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     <figure class="screen-card rv d1"><div class="shot"><img src="screen-lance-anniversary.jpg" alt="1st anniversary · Lance Lin" loading="lazy" width="1920" height="1080" data-zoom></div><figcaption><b>1st anniversary · Lance Lin</b><span>Work anniversary</span></figcaption></figure>
     <figure class="screen-card rv "><div class="shot"><img src="screen-judy-anniversary.jpg" alt="Work anniversary · Judy" loading="lazy" width="1920" height="1080" data-zoom></div><figcaption><b>Work anniversary · Judy</b><span>Work anniversary</span></figcaption></figure>
     <figure class="screen-card rv d1"><div class="shot"><img src="screen-arsalan-birthday.jpg" alt="Happy birthday" loading="lazy" width="1920" height="1080" data-zoom></div><figcaption><b>Happy birthday</b><span>Birthday screen</span></figcaption></figure>
+  </div>
+  <!-- ANIMATED SCREENS: three silent loops = one full row (one column on phones). Each is screen-<name>.mp4 with a poster frame screen-<name>.jpg.
+       They play only while on screen (script: "Animated screens"). Keep the count a multiple of three. -->
+  <div class="screens-head rv"><h3>Animated <span class="serif-i">screens</span></h3><span>Loop · 1920 × 1080</span></div>
+  <div class="screens s3">
+    <figure class="screen-card rv "><div class="shot"><video src="screen-eid-al-etihad-55.mp4" poster="screen-eid-al-etihad-55.jpg" muted loop playsinline preload="none" width="1920" height="1080" data-loop data-zoom aria-label="Eid Al Etihad 55 screen animation"></video></div><figcaption><b>Eid Al Etihad 55</b><span>National Day screen</span></figcaption></figure>
+    <figure class="screen-card rv d1"><div class="shot"><video src="screen-christmas-new-year.mp4" poster="screen-christmas-new-year.jpg" muted loop playsinline preload="none" width="1920" height="1080" data-loop data-zoom aria-label="Merry Christmas and Happy New Year screen animation"></video></div><figcaption><b>Christmas &amp; New Year</b><span>Festive screen</span></figcaption></figure>
+    <figure class="screen-card rv d2"><div class="shot"><video src="screen-black-pang-birthday.mp4" poster="screen-black-pang-birthday.jpg" muted loop playsinline preload="none" width="1920" height="1080" data-loop data-zoom aria-label="Happy birthday Black Pang screen animation"></video></div><figcaption><b>Happy birthday · Black Pang</b><span>Birthday screen</span></figcaption></figure>
   </div>
 </section>
 
@@ -1087,17 +1103,40 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   });
 })();
 </script>
-<div class="zoomer" id="zoomer" aria-hidden="true"><img alt=""></div>
+<div class="zoomer" id="zoomer" aria-hidden="true"><img alt=""><video muted loop playsinline></video></div>
 <script>
 /* Click a post, story or screen to see it large; click again or press Esc to close */
 (function(){
-  var z=document.getElementById('zoomer'),zi=z.querySelector('img');
+  var z=document.getElementById('zoomer'),zi=z.querySelector('img'),zv=z.querySelector('video'),from=null;
+  function go(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function shut(){
+    z.classList.remove('on','vid');z.setAttribute('aria-hidden','true');zv.pause();
+    if(from){var r=from.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)go(from);from=null}
+  }
   document.addEventListener('click',function(e){
     var t=e.target;
-    if(t.matches&&t.matches('img[data-zoom]')){zi.src=t.currentSrc||t.src;zi.alt=t.alt;z.classList.add('on');z.setAttribute('aria-hidden','false')}
-    else if(z.classList.contains('on')){z.classList.remove('on');z.setAttribute('aria-hidden','true')}
+    if(t.matches&&t.matches('img[data-zoom]')){zi.src=t.currentSrc||t.src;zi.alt=t.alt;z.classList.remove('vid');z.classList.add('on');z.setAttribute('aria-hidden','false')}
+    else if(t.matches&&t.matches('video[data-zoom]')&&!t.controls){
+      /* an animated screen: show the same loop large, from the moment it was at */
+      from=t;var src=t.currentSrc||t.src;if(zv.src!==src){zv.poster=t.poster;zv.src=src}
+      try{zv.currentTime=t.currentTime}catch(_){}
+      t.pause();z.classList.add('on','vid');z.setAttribute('aria-hidden','false');go(zv)
+    }
+    else if(z.classList.contains('on')){shut()}
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){z.classList.remove('on');z.setAttribute('aria-hidden','true')}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&z.classList.contains('on'))shut()});
+})();
+
+/* Animated screens: silent loops that play only while they are on screen */
+(function(){
+  var vs=[].slice.call(document.querySelectorAll('video[data-loop]'));if(!vs.length)return;
+  var z=document.getElementById('zoomer');
+  vs.forEach(function(v){v.muted=true;v.playsInline=true});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+    if(e.isIntersecting){if(!z.classList.contains('on')){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+    else v.pause()})},{threshold:.3});
+  vs.forEach(function(v){io.observe(v)});
 })();
 
 /* Emails: fit each 600px-wide live email into its frame */
