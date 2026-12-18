@@ -327,12 +327,13 @@ section{position:relative;padding:clamp(90px,14vh,170px) var(--pad)}
 .reel .cap{display:block;padding:14px 2px 0}
 .reel .cap b{font-family:var(--serif);font-weight:400;font-size:clamp(16px,1.4vw,22px);line-height:1.15}
 .reel .cap span{display:block;margin-top:6px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#A89A88}
-.film-note{grid-column:span 2;align-self:center;padding:0 clamp(0px,2vw,40px)}
-.film-note p{font-family:var(--body);font-weight:300;font-size:clamp(15px,1.2vw,18px);line-height:1.75;color:#CDBFAE;max-width:42ch}
-.film-note ul{list-style:none;margin-top:24px;border-top:1px solid rgba(216,202,182,.18)}
+.film-note{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,110px);align-items:center;padding:clamp(16px,2.2vw,34px) 0 0}
+.film-note p{font-family:var(--body);font-weight:300;font-size:clamp(15px,1.2vw,18px);line-height:1.75;color:#CDBFAE;max-width:56ch}
+.film-note ul{list-style:none;margin-top:0;border-top:1px solid rgba(216,202,182,.18)}
 .film-note li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid rgba(216,202,182,.18);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#A89A88}
 .film-note li b{font-weight:500;color:var(--cream);text-align:right}
 @media (max-width:1100px){.reels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.film-note{grid-template-columns:1fr;gap:22px}}
 @media (max-width:620px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.film-note{grid-column:1/-1;padding:10px 0 0}}
 
 /* =========================================================
@@ -819,13 +820,15 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     </div>
   </div>
   <div class="film-group">
-    <div class="film-head rv"><h3>Motion <span class="serif-i">graphics</span></h3><span>04 pieces · sound on</span></div>
+    <div class="film-head rv"><h3>Motion <span class="serif-i">graphics</span></h3><span>06 pieces · sound on</span></div>
     <div class="reels">
       <figure class="reel rv " data-video="film-commercial-market-q3.mp4"><div class="frame" data-cursor><img src="film-commercial-market-q3.jpg" alt="Dubai Commercial Market Q3 2026" loading="lazy" width="720" height="1280"><span class="play"></span></div><figcaption class="cap"><b>Dubai Commercial Market Q3 2026</b><span>Data motion graphic</span></figcaption></figure>
       <figure class="reel rv d1" data-video="film-dubai-south.mp4"><div class="frame" data-cursor><img src="film-dubai-south.jpg" alt="Dubai South: 12,428 homes in 8 months" loading="lazy" width="720" height="1280"><span class="play"></span></div><figcaption class="cap"><b>Dubai South: 12,428 homes in 8 months</b><span>Data motion graphic</span></figcaption></figure>
       <figure class="reel rv d2" data-video="film-palm-springs-motion.mp4"><div class="frame" data-cursor><img src="film-palm-springs-motion.jpg" alt="Palm Springs by Nakheel" loading="lazy" width="720" height="1280"><span class="play"></span></div><figcaption class="cap"><b>Palm Springs by Nakheel</b><span>Project motion graphic</span></figcaption></figure>
       <figure class="reel rv " data-video="film-shione.mp4"><div class="frame" data-cursor><img src="film-shione.jpg" alt="Shione by Beyond" loading="lazy" width="720" height="1280"><span class="play"></span></div><figcaption class="cap"><b>Shione by Beyond</b><span>Launch motion graphic · Chinese</span></figcaption></figure>
-      <div class="film-note rv d1"><p>Market data and project launches turned into motion: kinetic type, image cards and count-ups, timed to voice-over and music.</p>
+      <figure class="reel rv d1" data-video="film-sobha-city-phase-2.mp4"><div class="frame" data-cursor><img src="film-sobha-city-phase-2.jpg" alt="Sobha City Phase 2" loading="lazy" width="720" height="1280"><span class="play"></span></div><figcaption class="cap"><b>Sobha City Phase 2</b><span>Map motion graphic · Mr. Lee</span></figcaption></figure>
+      <figure class="reel rv d2" data-video="film-huaxia-property-reel.mp4"><div class="frame" data-cursor><img src="film-huaxia-property-reel.jpg" alt="HUAXIA Property Reel" loading="lazy" width="720" height="1280"><span class="play"></span></div><figcaption class="cap"><b>HUAXIA Property Reel</b><span>Brand motion graphic</span></figcaption></figure>
+      <div class="film-note rv "><p>Market data, project launches and brand reels turned into motion: kinetic type, maps, image cards and count-ups, timed to voice-over and music.</p>
         <ul><li>Format<b>9 : 16 reels</b></li><li>Built with<b>Motion · Voice · Music</b></li></ul></div>
     </div>
   </div>
