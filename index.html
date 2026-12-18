@@ -411,6 +411,14 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
    07 BRAND IDENTITY (full page: branding.html)
    Every tile is 16:9, the same shape as the pages, so nothing is cropped.
    ========================================================= */
+.bk-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-bottom:clamp(64px,8vw,120px)}
+.bk-hero>div{min-width:0}
+.bk-strip.bk-strip4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bk-info h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,60px);line-height:1.02;margin:14px 0 18px}
+.bk-info ul{list-style:none;margin:26px 0 34px;border-top:1px solid rgba(36,16,18,.14)}
+.bk-info li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(36,16,18,.14);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.bk-info li b{font-weight:500;color:var(--ink);letter-spacing:.12em;text-align:right}
+@media (max-width:900px){.bk-hero{grid-template-columns:1fr}}
 .bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,4.4vw,64px) clamp(18px,2.4vw,36px)}
 .bk-doc{min-width:0}
 .bk-cover,.bk-strip a{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--cream)}
@@ -539,7 +547,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     <li><a href="#social" data-peek="#C2A06A" data-peek-ink="#241012" data-peek-t="Social"><span class="n">04</span><span class="t">Social Media</span><span class="c">Carousels · Daily feed</span></a></li>
     <li><a href="#film" data-peek="#241012" data-peek-ink="#D8CAB6" data-peek-t="Motion"><span class="n">05</span><span class="t">Film &amp; AI Motion</span><span class="c">Reels · AI video</span></a></li>
     <li><a href="#screens" data-peek="#887662" data-peek-ink="#F4EEE6" data-peek-t="Screens"><span class="n">06</span><span class="t">Office Screens</span><span class="c">Deals · Milestones</span></a></li>
-    <li><a href="#branding" data-peek="#D8CAB6" data-peek-ink="#241012" data-peek-t="Brand"><span class="n">07</span><span class="t">Brand Identity</span><span class="c">Brand book · Guidelines</span></a></li>
+    <li><a href="#branding" data-peek="#D8CAB6" data-peek-ink="#241012" data-peek-t="Brand"><span class="n">07</span><span class="t">Brand Identity</span><span class="c">Rebrand · Guidelines</span></a></li>
   </ul>
 </section>
 <div class="peek" id="peek"><h5></h5></div>
@@ -819,12 +827,30 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 </section>
 
 <!-- ============ 07 BRAND IDENTITY (full page: branding.html) ============
-     Two documents: Brand Book (brand-book-01..07.jpg) and Brand Guidelines (brand-guide-01..21.jpg).
-     Small versions end in -t.jpg. All pages are 16:9. -->
+     The Rebrand presentation (rebrand-01..14.jpg), then two documents: Brand Book (brand-book-01..07.jpg)
+     and Brand Guidelines (brand-guide-01..21.jpg). Small versions end in -t.jpg. All pages are 16:9. -->
 <section id="branding" data-theme="light">
   <div class="chapter-head">
     <div><span class="num rv">Chapter 07</span><h2 class="display"><span class="mask"><span>Brand</span></span><span class="mask"><span class="serif-i">identity</span></span></h2></div>
-    <p class="lead rv d2">Huaxia's Brand Book and Brand Guidelines. The first sets the foundations: emblem, wordmark, colour and typography. The second shows every ready format in sequence, from social media and office screens to print and everyday branding.</p>
+    <p class="lead rv d2">Huaxia, rebranded in six months: one wordmark, one colour family and one system for every format. First the story of the rebrand, then the two documents that hold it together, the Brand Book and the Brand Guidelines.</p>
+  </div>
+  <div class="bk-hero">
+    <div class="rv">
+      <a class="bk-cover" href="branding.html#rebrand" data-cursor><img src="rebrand-10.jpg" alt="Huaxia's Instagram profile before and after the rebrand, on two phones" loading="lazy" width="2400" height="1350"></a>
+      <div class="bk-strip bk-strip4">
+        <a href="branding.html#rebrand-2"><img src="rebrand-02-t.jpg" alt="The Rebrand: the five versions of the old logo" loading="lazy" width="720" height="405"></a>
+        <a href="branding.html#rebrand-5"><img src="rebrand-05-t.jpg" alt="The Rebrand: the logo before and after" loading="lazy" width="720" height="405"></a>
+        <a href="branding.html#rebrand-7"><img src="rebrand-07-t.jpg" alt="The Rebrand: one colour family" loading="lazy" width="720" height="405"></a>
+        <a href="branding.html#rebrand-11"><img src="rebrand-11-t.jpg" alt="The Rebrand: posts before and after" loading="lazy" width="720" height="405"></a>
+      </div>
+    </div>
+    <div class="bk-info rv d2">
+      <span class="eyebrow" style="color:var(--taupe)">The rebrand · Presentation</span>
+      <h3>All of Huaxia,<br><span class="serif-i">in one colour</span></h3>
+      <p class="lead">When I joined, the logo came in five versions and every post chose its own colour. Six months later there is one wordmark, one colour family and one profile. This is that story, slide by slide.</p>
+      <ul><li>Period<b>June to December 2026</b></li><li>Scope<b>Logo · Colour · Instagram profile</b></li><li>Slides<b>14</b></li></ul>
+      <a class="btn-pill" href="branding.html#rebrand" data-cursor>View the rebrand →</a>
+    </div>
   </div>
   <div class="bk">
     <div class="bk-doc rv">
@@ -847,7 +873,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     </div>
   </div>
   <div class="bk-foot rv">
-    <ul><li>Client<b>Huaxia Real Estate</b></li><li>Documents<b>Brand Book · Brand Guidelines</b></li><li>Pages<b>28</b></li></ul>
+    <ul><li>Client<b>Huaxia Real Estate</b></li><li>Inside<b>The Rebrand · Brand Book · Brand Guidelines</b></li><li>Pages<b>42</b></li></ul>
     <a class="btn-pill" href="branding.html" data-cursor>View the brand system →</a>
   </div>
 </section>
